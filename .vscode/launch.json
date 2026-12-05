@@ -37,6 +37,25 @@
             "preLaunchTask": "flash header jlink"
         },
         {
+            "name": "debug ext flash jlink",
+            "cwd": "${workspaceFolder}/build/app",
+            "executable": "./stm32_bootloader.elf",
+            "request": "attach",
+            "showDevDebugOutput": "raw",
+            "type": "cortex-debug",
+            "servertype": "jlink",
+            "postAttachCommands": [
+                "set {unsigned int}0xE0042008 = *(unsigned int*)0xE0042008 | 0x1000"
+            ],
+            "device": "STM32L476VG?BankAddr=0x90000000&Loader=CLK@PE10_nCS@PE11_D0@PE12_D1@PE13_D2@PE14_D3@PE15",
+            "liveWatch": {
+                "enabled": false,
+                "samplesPerSecond": 4
+            },
+            "svdFile": "${workspaceFolder}/STM32L4x6.svd", // without device support pack
+            // "preLaunchTask": "flash ext flash jlink"
+        },
+        {
             "name": "debug boot jlink",
             "cwd": "${workspaceFolder}/build/boot",
             "executable": "./boot_stm32_bootloader.elf",

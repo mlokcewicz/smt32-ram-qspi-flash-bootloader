@@ -247,8 +247,10 @@ bool app_loader_perform_dfu(void)
             curr_flash_address = obj.apps[header->app_type].addr;
             end_address = curr_flash_address + received_app_size;
 
+            nvm_dfu_mode(true);
+
             TickType_t erase_start_tick = xTaskGetTickCount();
-            bool erase_ok = flash_erase(curr_flash_address, received_app_size);
+            bool erase_ok = nvm_erase(curr_flash_address, received_app_size);
             TickType_t erase_time_ticks = xTaskGetTickCount() - erase_start_tick;
 
             printf("Flash erase time: %lu ms\n", (unsigned long)(erase_time_ticks * portTICK_PERIOD_MS));
@@ -256,6 +258,7 @@ bool app_loader_perform_dfu(void)
             if (!erase_ok)
             {
                 printf("Flash erase error\n");
+                nvm_dfu_mode(false);
                 return false;
             }
 
@@ -276,9 +279,10 @@ bool app_loader_perform_dfu(void)
 
         if (dwords_to_write)
         {
-            if (!flash_program(curr_flash_address, (uint64_t*)write_ptr, dwords_to_write))
+            if (!nvm_program(curr_flash_address, (uint64_t*)write_ptr, dwords_to_write))
             {
                 printf("Flash program error\n");
+                nvm_dfu_mode(false);
                 return false;
             }
 
@@ -288,6 +292,8 @@ bool app_loader_perform_dfu(void)
     }
 
     iwdg_feed();
+
+    nvm_dfu_mode(false);
 
     if (!validate_app_crc(obj.apps[header->app_type].addr, header->app_size, header->app_crc))
     {

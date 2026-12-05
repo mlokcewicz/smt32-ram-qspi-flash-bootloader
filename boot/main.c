@@ -150,7 +150,7 @@ int main()
 
     SystemClock_Config();
 
-    xTaskCreate(dfu_task, "DFU", 512, NULL, 1, NULL);
+    xTaskCreate(dfu_task, "DFU", 2048, NULL, 1, NULL);
 
     vTaskStartScheduler();
 

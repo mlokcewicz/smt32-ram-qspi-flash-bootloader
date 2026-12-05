@@ -20,7 +20,7 @@ READY_TIMEOUT_SECONDS = 10.0
 
 def parse_args():
     parser = argparse.ArgumentParser(description="Send an STM32 update image over UART")
-    parser.add_argument("--port", default="COM5", help="COM port name or number (default: COM5)")
+    parser.add_argument("--port", default="COM4", help="COM port name or number (default: COM4)")
     parser.add_argument("--app-id", type=int, choices=(0, 1), default=1, help="0 = bootloader, 1 = main app (default: 1)")
     parser.add_argument("--image", type=Path, default=DEFAULT_IMAGE, help="update image path")
     return parser.parse_args()

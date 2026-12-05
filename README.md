@@ -1,6 +1,6 @@
-# stm32-bootloader
+# stm32-ram-qspi-flash-bootloader
 
-Simple bootloader for ARM Cortex-M4 based STM32 microcontrollers
+Ram based bootloader and QSPI FLASH application loader for ARM Cortex-M4 based STM32 microcontrollers. Currently do not support secure update.
 
 ## Capabilities
 
@@ -16,6 +16,7 @@ Simple bootloader for ARM Cortex-M4 based STM32 microcontrollers
    * CRC validation
    * application size validation
    * ability to validate application version
+* Ability to write new application to external FLASH memory over QSPI interface and execute application code in memory-mapped mode (configured by `USE_EXTERNAL_FLASH` option in main `CMakeLists.txt`)
 
 ## DFU process
 

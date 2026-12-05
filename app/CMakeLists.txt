@@ -16,9 +16,19 @@ target_link_libraries(${CMAKE_PROJECT_NAME}.elf
 
 target_sources(${CMAKE_PROJECT_NAME}.elf PRIVATE ${PROJECT_SOURCE_DIR}/hal/startup/startup_l476.c)
 
+if(USE_EXTERNAL_FLASH)
+    set(MEMORY_LAYOUT_DIR "${PROJECT_SOURCE_DIR}/hal/startup/qspi")
+else()
+    set(MEMORY_LAYOUT_DIR "${PROJECT_SOURCE_DIR}/hal/startup/internal")
+endif()
+
 target_link_options(${CMAKE_PROJECT_NAME}.elf PRIVATE 
     -T${PROJECT_SOURCE_DIR}/hal/startup/main_linker_script_l476.ld
-    -L${PROJECT_SOURCE_DIR}/hal/startup
+    -L${MEMORY_LAYOUT_DIR}
+)
+
+set_property(TARGET ${CMAKE_PROJECT_NAME}.elf APPEND PROPERTY LINK_DEPENDS
+    "${MEMORY_LAYOUT_DIR}/memory_layout.ldh"
 )
 
 # custom targets

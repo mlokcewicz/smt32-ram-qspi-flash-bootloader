@@ -6,6 +6,10 @@ set(CMAKE_TOOLCHAIN_FILE ${CMAKE_SOURCE_DIR}/hal/platforms/${HW_VERSION}/toolcha
 # project configuration
 project("stm32_bootloader" C CXX ASM)
 
+# define global settings
+option(USE_EXTERNAL_FLASH "Use external QSPI flash" ON)
+add_compile_definitions($<$<BOOL:${USE_EXTERNAL_FLASH}>:USE_EXTERNAL_FLASH>)
+
 # Application modules
 add_subdirectory(app)
 add_subdirectory(boot)

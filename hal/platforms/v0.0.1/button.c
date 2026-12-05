@@ -15,11 +15,11 @@ bool button_is_pressed(void)
 {
     bool is_pressed = false;
 
-    if (HAL_GPIO_ReadPin(B1_GPIO_Port, B1_Pin) == GPIO_PIN_RESET)
+    if (HAL_GPIO_ReadPin(B1_GPIO_Port, B1_Pin) == B1_ActiveState)
     {
         is_pressed = true;
         
-        while (HAL_GPIO_ReadPin(B1_GPIO_Port, B1_Pin) == GPIO_PIN_RESET)
+        while (HAL_GPIO_ReadPin(B1_GPIO_Port, B1_Pin) == B1_ActiveState)
         {
 
         };

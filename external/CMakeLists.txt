@@ -46,6 +46,7 @@ set(STM32L4XX_HAL_DRIVER_SRC
     stm32l4xx_hal_driver/Src/stm32l4xx_hal_gpio.c
     stm32l4xx_hal_driver/Src/stm32l4xx_hal_iwdg.c
     stm32l4xx_hal_driver/Src/stm32l4xx_hal_pwr.c
+    stm32l4xx_hal_driver/Src/stm32l4xx_hal_qspi.c
     stm32l4xx_hal_driver/Src/stm32l4xx_hal_pwr_ex.c
     stm32l4xx_hal_driver/Src/stm32l4xx_hal_rcc.c
     stm32l4xx_hal_driver/Src/stm32l4xx_hal_rcc_ex.c

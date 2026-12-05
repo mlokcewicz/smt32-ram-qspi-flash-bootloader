@@ -68,4 +68,28 @@ void SystemClock_Config(void)
     }
 }
 
+bool nvm_erase(uint32_t start_addr, uint32_t size)
+{
+#ifdef USE_EXTERNAL_FLASH
+    return qspi_flash_erase(start_addr, size);
+#endif
+    return flash_erase(start_addr, size);
+}
+
+bool nvm_program(uint32_t start_addr, uint64_t data[], uint32_t dwords)
+{
+#ifdef USE_EXTERNAL_FLASH
+    return qspi_flash_program(start_addr, data, dwords);
+#endif
+    return flash_program(start_addr, data, dwords);
+}
+
+bool nvm_dfu_mode(bool dfu_en)
+{
+#ifdef USE_EXTERNAL_FLASH
+    return qspi_set_memory_mapped_mode(!dfu_en);
+#endif
+    return true;
+}
+
 //------------------------------------------------------------------------------

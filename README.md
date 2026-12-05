@@ -1,6 +1,6 @@
 # stm32-ram-qspi-flash-bootloader
 
-Ram based bootloader and QSPI FLASH application loader for ARM Cortex-M4 based STM32 microcontrollers. Currently do not support secure update.
+RAM based bootloader and QSPI FLASH application loader for ARM Cortex-M4 based STM32 microcontrollers. Currently do not support secure update.
 
 ## Capabilities
 

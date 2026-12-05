@@ -45,6 +45,11 @@
             "command": "jlink -if swd -speed 4000 -device STM32L476RG -commanderscript .vscode/flash.jlink",
         },
         {
+            "label": "flash ext flash jlink",
+            "type": "shell",
+            "command": "jlink -if swd -speed 4000 -device 'STM32L476VG?BankAddr=0x90000000&Loader=CLK@PE10_nCS@PE11_D0@PE12_D1@PE13_D2@PE14_D3@PE15' -commanderscript .vscode/flash.jlink",
+        },
+        {
             "label": "flash boot jlink",
             "type": "shell",
             "command": "jlink -if swd -speed 4000 -device STM32L476RG -commanderscript .vscode/flash_boot.jlink",

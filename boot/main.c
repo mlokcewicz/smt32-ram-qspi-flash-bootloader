@@ -112,6 +112,7 @@ static void dfu_task(void *pvParameters)
     gpio_init();
     uart_init();
     crc_init();
+    quadspi_init();
 
     printf("BOOT started...\n");
     
